@@ -38,5 +38,3 @@ tap 'heroku/brew'
 brew 'heroku'
 
 cask 'git-credential-manager'
-
-cask 'chromedriver'
