@@ -425,7 +425,7 @@ Plug 'slime-lang/vim-slime-syntax'
 Plug 'mason-org/mason.nvim'
 
 " Syntax highlighting
-Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
+Plug 'nvim-treesitter/nvim-treesitter', {'branch': 'main', 'do': ':TSUpdate'} " requires tree-sitter CLI
 
 " LSP (see lua config for options)
 Plug 'neovim/nvim-lspconfig'
