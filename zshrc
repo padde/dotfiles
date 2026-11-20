@@ -1,14 +1,10 @@
-if [ -f /opt/homebrew/share/antigen/antigen.zsh ]; then
-  source /opt/homebrew/share/antigen/antigen.zsh
+# plugins, see zsh_plugins.txt
+if [ -f /opt/homebrew/opt/antidote/share/antidote/antidote.zsh ]; then
+  source /opt/homebrew/opt/antidote/share/antidote/antidote.zsh
 else
-  source /usr/local/share/antigen/antigen.zsh
+  source /usr/local/opt/antidote/share/antidote/antidote.zsh
 fi
-
-antigen use oh-my-zsh
-antigen bundle autojump
-antigen bundle mix
-antigen bundle zsh-users/zsh-syntax-highlighting
-antigen apply
+antidote load ~/.dotfiles/zsh_plugins.txt ~/.zsh_plugins.zsh
 
 # completion
 autoload -U compinit

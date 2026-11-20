@@ -1,4 +1,4 @@
-brew 'antigen'
+brew 'antidote'
 brew 'autojump'
 brew 'coreutils'
 brew 'direnv'
