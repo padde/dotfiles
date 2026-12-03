@@ -64,6 +64,23 @@ alias dup='docker compose up -d --build --remove-orphans'
 # shellcheck disable=SC2086
 dkr() { docker compose stop $1 && dup $1; }
 
+# Recreate the stack with fresh volumes, follow logs until all services are healthy
+dfresh() (
+  # shellcheck disable=SC3040
+  set -o pipefail
+  # prefix compose's own output in red for readability
+  tag() { sed "s/^/$(printf '\033[31m')compose |$(printf '\033[0m') /"; }
+  {
+    docker compose --progress plain down -v &&
+      docker compose --progress plain up -d --build --pull always
+  } 2>&1 | tag || exit
+  docker compose logs -f &
+  logs=$!
+  # with terminal attached, the docker CLI survives SIGTERM, so stop the compose plugin it runs as well
+  trap 'pkill -P "$logs"; kill "$logs" 2>/dev/null' EXIT INT
+  docker compose --progress plain up --wait --wait-timeout "${1:-120}" 2>&1 | tag
+)
+
 # Kubernetes
 alias k=kubectl
 kpod () { kubectl -n "$1" get pods --no-headers -o custom-columns=":metadata.name" | grep "$2" | head -n 1; }
