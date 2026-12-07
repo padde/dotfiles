@@ -34,9 +34,6 @@ export MIX_OS_DEPS_COMPILE_PARTITION_COUNT=$(nproc)
 # Travis
 [ -f ~/.travis/travis.sh ] && source ~/.travis/travis.sh
 
-# MISE version manager
-eval "$(mise activate zsh)"
-
 # Completions
 autoload -Uz compinit && compinit
 
@@ -58,3 +55,6 @@ export PATH=$HOME/.local/bin:$PATH
 
 # Custom bin scripts
 export PATH=$HOME/.bin:$PATH
+
+# MISE version manager
+eval "$(mise activate zsh)"
