@@ -12,6 +12,23 @@ compinit
 autoload bashcompinit
 bashcompinit
 compdef g='git'
+# git enter: complete like git switch, but local branches before remote ones.
+# Hooks into git's own completion (Homebrew git's _git), which looks up _git_<cmd>.
+_git_enter() {
+  emulate -L zsh
+  if [[ $cur == -* ]] || (( cword != __git_cmd_idx + 1 )); then
+    emulate ksh -c _git_switch
+    return
+  fi
+  local -a heads remotes
+  heads=(${(f)"$(__git_heads '' "$cur" ' ')"})
+  remotes=(${(f)"$(__git_dwim_remote_heads '' "$cur" ' ')"})
+  compadd -J local-branches -Q -S '' -a heads && _ret=0
+  compadd -J remote-branches -Q -S '' -a remotes && _ret=0
+}
+# ge: complete as `git enter`
+_ge() { words=(git enter "${(@)words[2,-1]}"); (( CURRENT++ )); local service=git; _git; }
+compdef _ge ge
 
 # make completion
 # https://github.com/zsh-users/zsh-completions/issues/541#issuecomment-384223016

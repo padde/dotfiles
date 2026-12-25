@@ -103,6 +103,8 @@ alias gco='git co'
 alias gdf='git df'
 alias gdfs='git df --staged'
 alias gl='git l'
+# cd into the branch's worktree if it has one, else git switch
+ge() { local wt; wt=$(git enter "$@") && if [ -n "$wt" ]; then cd "$wt" || return; fi; }
 alias gr='git smart-rebase'
 alias gst='git st'
 alias pr='hub pr list -h $(git rev-parse --abbrev-ref HEAD) -L 1 -f pull/%I | xargs hub browse --'
