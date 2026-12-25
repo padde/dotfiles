@@ -44,6 +44,7 @@
 	default-branch = "!b=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null) && echo \"${b#origin/}\" || git config init.defaultBranch || echo main"
 	obsolete = "!git for-each-ref --merged=HEAD --format='%(if)%(worktreepath)%(then)%(else)%(refname:short)%(end)' refs/heads | grep -vx -e '' -e \"$(git default-branch)\""
 	gone = "!git for-each-ref --format='%(if)%(worktreepath)%(then)%(else)%(if:equals=[gone])%(upstream:track)%(then)%(refname:short)%(end)%(end)' refs/heads | grep -v '^$'"
+	enter = "!f() { wt=$(git for-each-ref --format='%(worktreepath)' \"refs/heads/$1\"); if [ -n \"$wt\" ]; then echo \"$wt\"; else git switch \"$@\" >&2; fi; }; f"
 	touch = "commit --amend --no-edit --no-verify --date=now --reset-author"
 	trim-remote = fetch --prune --all
 	trim-obsolete = "!git obsolete | xargs git branch -d"
